@@ -11,10 +11,10 @@
 % reposotory: http://labshare.cshl.edu/shares/library/repository/38599/
 %
 % For questions, contact simon.musall@gmail.com
-
+dataPath='C:\Users\calci\Documents\MATLAB\WidefieldImager-master\Data'
 %% construct path to data folder and give some basic info
 opts.fPath = dataPath; %path to imaging data
-opts.fName = 'corrFrames_1_640_540_uint16'; %name of imaging data files.
+opts.fName = 'Frames_1_640_540_uint16'; %name of imaging data files.
 opts.stimLine = 4; %analog line that contains stimulus trigger.
 opts.trigLine = [2 3]; %analog lines for blue and violet light triggers.
 opts.preStim = 0.5; %pre-stimulus duration in seconds

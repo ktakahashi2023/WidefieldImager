@@ -1,20 +1,37 @@
+#include <Boards.h>
+#include <Firmata.h>
+#include <FirmataConstants.h>
+#include <FirmataDefines.h>
+#include <FirmataMarshaller.h>
+#include <FirmataParser.h>
+
+#include <Boards.h>
+#include <Firmata.h>
+#include <FirmataConstants.h>
+#include <FirmataDefines.h>
+#include <FirmataMarshaller.h>
+#include <FirmataParser.h>
+
 
 // Teensy3.2 code to trigger blue and violet LEDs for widefield imaging.
 // Requires three digital inputs for operation:
 // Exposure signal from the imaging camera (IN_STROBE).
 // Three separate digital lines to switch between all blue, all violet or alternating illumination. Only one input should be ON at any time.
 // Provides two outputs to trigger blue and violet LEDs
+
+#include <digitalWriteFast.h> //this is to use DWF library, it will increase the speed of digitalRead/Write command
+                              //used in the interrupt function doEncoderMotor0, but may be used everywhere.
 //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 
 
 // Define digital lines
-#define IN_STROBE 3 // strobe signal from camera
-#define OUT_BLUE 4 // digial line to control blue LED
-#define OUT_VIOLET 5 // digital line to control violet LED
-#define IN_STROBESWITCH 18 // trigger signal for strobe mode - uses strobe signal to switch between blue and violet LED
-#define IN_VIOLETSWITCH 20 // trigger signal to switch on violet LED
-#define IN_BLUESWITCH 22 // trigger signal to switch on blue LED
+#define IN_STROBE A2 // strobe signal from camera
+#define OUT_BLUE A5 // digial line to control blue LED
+#define OUT_VIOLET A7 // digital line to control violet LED
+#define IN_STROBESWITCH 4 // trigger signal for strobe mode - uses strobe signal to switch between blue and violet LED
+#define IN_VIOLETSWITCH 3 // trigger signal to switch on violet LED
+#define IN_BLUESWITCH 2 // trigger signal to switch on blue LED
 
 // other variables
 int blueCounter = 0; // counter for 'blue frames'

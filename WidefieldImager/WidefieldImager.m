@@ -22,7 +22,7 @@ function varargout = WidefieldImager(varargin)
 
 % Edit the above text to modify the response to help WidefieldImager
 
-% Last Modified by GUIDE v2.5 22-Aug-2020 13:43:44
+% Last Modified by GUIDE v2.5 05-Apr-2023 20:26:37
 
 % Begin initialization code - DO NOT EDIT
 gui_Singleton = 1;
@@ -637,7 +637,7 @@ else
     
     % inactivate some parts of the GUI so they dont mess with the recording
     set(findall(handles.ExperimentID, '-property', 'enable'), 'enable', 'off')
-    set(findall(handles.ControlPanel, '-property', 'enable'), 'enable', 'inactive')
+    set(findall(handles.ControlPanel, '-property', 'enable'), 'enable', 'off')
     handles.FrameRate.Enable = 'off';
     handles.sBinning.Enable = 'off';
     handles.driveSelect.Enable = 'off';
@@ -942,7 +942,7 @@ function handles = CheckPath(handles)
 try
     if ispc
     ret = {};
-    for i = double('c') : double('z')
+    for i = double('d') : double('z')
         if exist(['' i ':' filesep], 'dir') == 7
             ret{end+1} = [i ':']; %#ok<AGROW>
         end
@@ -1331,6 +1331,8 @@ else
     addDigitalChannel(handles.dNIdevice,handles.daqName,'port0/line0:2','InputOnly'); %input channels to trigger data acquisition and control timing of animal behavior (0.2: trial start, 0.3: stim on)
 
     ch = addAnalogInputChannel(handles.aNIdevice,handles.daqName, 0:3, 'Voltage');
+%     ch = addAnalogInputChannel(handles.aNIdevice,handles.daqName, 0:5, 'Voltage');
+
     for x = 1 : length(ch)
         ch(x).TerminalConfig = 'SingleEnded'; %use single-ended recordings. Use differential when recording low SNR signals (needs to line for +/-)
     end  
@@ -1590,4 +1592,3 @@ function closeCalibration(handles)
 handles.CalibrationMode.Value = false; 
 CalibrationMode_Callback(handles.CalibrationMode, [], handles); drawnow;
 delete(gcf);
-
